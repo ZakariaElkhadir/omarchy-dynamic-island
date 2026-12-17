@@ -1,6 +1,21 @@
 # Changelog
 
-## Unreleased
+## 2.0.0
+
+First release of Dynamic Island Plus, a fork of
+[Dynamic Island](https://github.com/ofa14-prog/omarchy-dynamic-island) 1.20.6 by Ömer Faruk Altıntaş,
+with its own plugin ID (`io.github.zakariaelkhadir.dynamic-island`).
+
+- **Omarchy theme** look: the island takes the theme's bar color, text, accent and status colors,
+  live, and turns light with light themes. Pick it next to Dark and Light on Home
+  (`"appearance": "theme"`).
+- New opening and closing: the album cover flies between its bubble and the music page, the
+  artwork's colors fade with the card, bubbles are drawn into it, and a bubble answers a click in
+  at most 200 ms. The island's surface keeps one size, so it is no longer squashed for an instant.
+- **Buds** page while Galaxy Buds are connected: batteries, noise control, ambient level, find my
+  earbuds. Needs [GalaxyBudsClient](https://github.com/timschneeb/GalaxyBudsClient); `galaxyBuds: false`
+  turns it off.
+- With the bar widget in the bar's center, right-click on the island opens Omarchy's calendar.
 
 - New bar widget that keeps the island's place: in the bar's `center` section it is always as wide
   as the island (side bubbles included), so the widgets beside it slide out with the island's

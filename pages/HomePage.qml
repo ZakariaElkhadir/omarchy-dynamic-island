@@ -98,7 +98,7 @@ Page {
             GlassSheen { takeFill: true; fill: page.themeOpen ? Theme.fillHover : Theme.fill; lit: themeMouse.containsMouse; pressed: themeMouse.pressed }
             Icon {
               anchors.centerIn: parent
-              name: island.glassOn ? "droplet" : island.lightMode ? "sun" : "moon"
+              name: island.themed ? "palette" : island.glassOn ? "droplet" : island.lightMode ? "sun" : "moon"
               size: 15
               color: Theme.fg
             }
@@ -110,7 +110,7 @@ Page {
               onClicked: { page.langOpen = false; page.themeOpen = !page.themeOpen }
             }
             Accessible.role: Accessible.ComboBox
-            Accessible.name: I18n.t("Tema") + ": " + (island.lightMode ? I18n.tc("Açık|appearance") : I18n.t("Koyu")) + (island.glassOn ? ", Liquid Glass" : "")
+            Accessible.name: I18n.t("Tema") + ": " + (island.themed ? I18n.t("Omarchy teması") : island.lightMode ? I18n.tc("Açık|appearance") : I18n.t("Koyu")) + (island.glassOn ? ", Liquid Glass" : "")
             Accessible.onPressAction: page.themeOpen = !page.themeOpen
           }
           // Language: the current flag; click for the list.
@@ -496,12 +496,13 @@ GlassSheen {}
       Repeater {
         model: [
           { mode: "dark", name: I18n.t("Koyu"), icon: "moon" },
-          { mode: "light", name: I18n.tc("Açık|appearance"), icon: "sun" }
+          { mode: "light", name: I18n.tc("Açık|appearance"), icon: "sun" },
+          { mode: "theme", name: I18n.t("Omarchy teması"), icon: "palette" }
         ]
         delegate: Rectangle {
           id: modeRow
           required property var modelData
-          readonly property bool current: (modelData.mode === "light") === island.lightMode
+          readonly property bool current: modelData.mode === island.appearance
           width: parent.width
           height: 36
           radius: 11

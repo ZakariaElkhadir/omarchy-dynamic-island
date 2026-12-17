@@ -5,5 +5,6 @@ import QtQuick
 // (a service) and its bar widget (BarGap.qml), which live in the same engine.
 QtObject {
   property real extent: 0      // px the island covers, centred, side bubbles included
+  property var calendar: null   // BarGap's calendar toggle, while it is on the bar
   property string screen: ""   // the monitor it is on
 }

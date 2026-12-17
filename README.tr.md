@@ -1,4 +1,4 @@
-# Omarchy için Dynamic Island
+# Omarchy için Dynamic Island Plus
 
 [English](README.md)
 
@@ -6,6 +6,11 @@
 fiziğiyle açılan, baloncuklara bölünen ve titreyen tek bir siyah şekil: müzik, sayaç, ekran kaydı,
 dosya rafı, kısayollar ve **kodlama ajanı** oturumlarınız (Claude Code, Codex, Antigravity CLI,
 OpenCode). Araç izinlerini doğrudan adadan onaylayabilir ya da reddedebilirsiniz.
+
+> [Ömer Faruk Altıntaş](https://github.com/ofa14-prog)'ın
+> [Dynamic Island](https://github.com/ofa14-prog/omarchy-dynamic-island) eklentisinin çatalıdır. Eklenenler:
+> Omarchy temasını izleyen görünüm, Claude maskotu, yeni açılış ve kapanış animasyonları, Bluetooth ve ağ
+> bildirimleri, Galaxy Buds sayfası ve bar bileşeni. İkisini birlikte kullanmayın. Ekran görüntüleri özgün sürümdendir.
 
 ![Dynamic Island](preview.png)
 
@@ -220,14 +225,14 @@ ile tasarlandı. Başka bir bar'da ya da bar'ın ortası doluysa adanın Ana say
 geri alır). Siz basmadan hiçbir şey değişmez.
 
 ```sh
-omarchy plugin add https://github.com/ofa14-prog/omarchy-dynamic-island.git
-omarchy plugin enable io.github.ofa14-prog.dynamic-island
+omarchy plugin add https://github.com/ZakariaElkhadir/omarchy-dynamic-island.git
+omarchy plugin enable io.github.zakariaelkhadir.dynamic-island
 ```
 
 Bar'ın ortasında yer açın (ortadaki widget'ları sağa taşır, geri alınabilir):
 
 ```sh
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-bar-setup
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-bar-setup
 # geri al: …/bin/dynamic-island-bar-setup --undo
 ```
 
@@ -236,15 +241,15 @@ Ya da ortadaki öğeler adanın yanında kalsın: adanın bar widget'ı, ada kad
 büyüdükçe yana kayar, küçülünce geri gelir (Omarchy'nin kendi bar'ında):
 
 ```sh
-omarchy bar put io.github.ofa14-prog.dynamic-island --section center
-omarchy bar move io.github.ofa14-prog.dynamic-island --section center
+omarchy bar put io.github.zakariaelkhadir.dynamic-island --section center
+omarchy bar move io.github.zakariaelkhadir.dynamic-island --section center
 omarchy bar move omarchy.clock --section centerEnd   # ya da ortada kalan başka bir widget
 ```
 
 Ajanlarınızı bağlayın: adanın ajan sayfasındaki **Bağla** düğmesiyle (varsayılan ajan için) ya da:
 
 ```sh
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-agent-setup claude codex
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-agent-setup claude codex
 # seçenekler: claude codex antigravity opencode all · --remove … · --status
 ```
 
@@ -303,9 +308,9 @@ omarchy-shell dynamicisland status | sessions | events
 ## Kaldırma
 
 ```sh
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-agent-setup --remove all
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-bar-setup --undo
-omarchy plugin remove io.github.ofa14-prog.dynamic-island
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-agent-setup --remove all
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-bar-setup --undo
+omarchy plugin remove io.github.zakariaelkhadir.dynamic-island
 ```
 
 ## Teşekkür

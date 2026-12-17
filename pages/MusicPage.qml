@@ -17,6 +17,7 @@ Page {
     Art {
       id: art
       width: 72; height: 72
+      opacity: page.island.artFlying ? 0 : 1
       radius: 16
       source: music.artUrl
       MouseArea {

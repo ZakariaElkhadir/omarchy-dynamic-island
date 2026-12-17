@@ -6,6 +6,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Widgets
 import Quickshell.Services.UPower
+import qs.Commons as Omarchy
 import "components"
 import "services"
 import "pages"
@@ -91,13 +92,14 @@ Item {
     compactHeight: "auto",
     topOffset: "auto",
     expandedWidth: 500,
-    appearance: "dark",     // dark | light
+    appearance: "dark",     // dark | light | theme (follow the Omarchy theme)
     color: "#000000",       // island color, dark appearance
     lightColor: "#ffffff",  // island color, light appearance
     glassOpacityLight: 0.26, // how milky the light glass is (0..1; low = clear)
     screen: "",
     peekOnTrackChange: true,
     peekOnAgentDone: true,
+    galaxyBuds: true,       // Buds page while Galaxy Buds are connected (needs GalaxyBudsClient)
     peekOnConnection: true, // Bluetooth devices, Wi-Fi, Ethernet and VPN coming and going
     claudeMascot: true,     // false: Claude Code's own spinner glyph
     autoExpandPermission: true,
@@ -149,9 +151,22 @@ Item {
     userConfig = next
     configFile.setText(JSON.stringify(next, null, 2) + "\n")
   }
-  readonly property bool lightMode: cfg("appearance") === "light"
+  readonly property string appearance: ["light", "theme"].indexOf(cfg("appearance")) !== -1 ? cfg("appearance") : "dark"
+  readonly property bool themed: appearance === "theme"
+  // Followed live: switching the Omarchy theme recolors the island, and a
+  // light theme gets the light island. A shade off the bar, so the island
+  // still reads as an island on it.
+  readonly property color themeBase: Omarchy.Color.bar.background
+  readonly property bool lightMode: appearance === "light"
+    || (themed && Theme.luminance(themeBase) > 0.4)
+  readonly property color themeBg: Theme.mix(themeBase, Qt.rgba(0, 0, 0, 1), lightMode ? 0.05 : 0.14)
+  Binding { target: Theme; property: "themed"; value: island.themed }
+  Binding { target: Theme; property: "themeInk"; value: Omarchy.Color.bar.text }
+  Binding { target: Theme; property: "themeAccent"; value: Omarchy.Color.accent }
+  Binding { target: Theme; property: "themeUrgent"; value: Omarchy.Color.urgent }
+  Binding { target: Theme; property: "themeWarning"; value: Omarchy.Color.warning }
   Binding { target: Theme; property: "light"; value: island.lightMode }
-  Binding { target: Theme; property: "bg"; value: island.lightMode ? island.cfg("lightColor") : island.cfg("color") }
+  Binding { target: Theme; property: "bg"; value: island.themed ? island.themeBg : island.lightMode ? island.cfg("lightColor") : island.cfg("color") }
   Binding { target: Theme; property: "glass"; value: island.glassOn }
 
   // Text follows the Omarchy system font (omarchy font set …).
@@ -285,6 +300,8 @@ Item {
     // Near-white brand colors (Codex, OpenCode…) vanish on a white island:
     // in light mode they turn near-black.
     if (Theme.light && out.color.hslLightness > 0.82) { out.color = "#1d1d1f"; out.glow = "#6e6e73" }
+    // Themed light islands: deepen the brand color just enough to read as text.
+    else if (Theme.themed && Theme.light) out.color = Theme.readable(out.color, 4)
     return out
   }
   function logoFor(id) {
@@ -320,7 +337,7 @@ Item {
     running: true
     command: ["sh", "-c",
       "f=\"$HOME/.config/omarchy/shell.json\"; [ -f \"$f\" ] || f=\"${OMARCHY_PATH:-/usr/share/omarchy}/config/omarchy/shell.json\"; " +
-      "jq -r '[.bar.layout.center[]? | .id? // .] | (map(select(. != \"io.github.ofa14-prog.dynamic-island\")) | length), any(. == \"io.github.ofa14-prog.dynamic-island\")' \"$f\" 2>/dev/null || printf '0\\nfalse\\n'; " +
+      "jq -r '[.bar.layout.center[]? | .id? // .] | (map(select(. != \"io.github.zakariaelkhadir.dynamic-island\")) | length), any(. == \"io.github.zakariaelkhadir.dynamic-island\")' \"$f\" 2>/dev/null || printf '0\\nfalse\\n'; " +
       "omarchy plugin list --json 2>/dev/null | jq -r '[.[] | select(.enabled and ((.kinds // []) | index(\"bar\")))][0].id // \"\"' | head -c 256"]
     stdout: StdioCollector {
       onStreamFinished: {
@@ -529,7 +546,8 @@ Item {
       // A wired profile's name ("Wired connection 1") says nothing.
       var title = kind === "ethernet" ? "Ethernet" : kind === "vpn" ? "VPN" : name || (kind === "wifi" ? "Wi-Fi" : "Bluetooth")
       if (kind === "vpn") status = name + " · " + status
-      island.peek(icon, title, status + (battery >= 0 ? " · " + battery + "%" : ""), tint, 2600)
+      island.peek(icon, title, status + (battery >= 0 ? " · " + battery + "%" : ""), tint, 2600,
+        connected && kind === "headphones" && /buds/i.test(name) && budsService.installed ? "buds" : "")
     }
   }
 
@@ -627,9 +645,14 @@ Item {
   property bool composing: false       // a message is being typed on the agent page
   readonly property bool locked: (page === "permission" && agents.pending.length > 0) || (page === "timer" && timer.ringing) || dragHover || composing
 
+  // Galaxy Buds, through GalaxyBudsClient when it is installed.
+  readonly property var buds: budsService
+  BudsService { id: budsService; enabled: island.cfg("galaxyBuds") !== false }
+
   readonly property var pages: {
     var list = ["home"]
     if (music.available) list.push("music")
+    if (buds && buds.available) list.push("buds")
     list.push("agent", "timer", "shelf")
     return list
   }
@@ -917,6 +940,7 @@ Item {
   }
   Timer { running: true; repeat: true; triggeredOnStart: true; interval: 15000; onTriggered: hyprGlassProbe.running = true }
 
+  property bool artFlying: false   // the album cover is between bubble and card (ArtFlight)
   property real jelly: 0
   function wobble(amount) {
     if (!glassOn || Theme.reduceMotion) return
@@ -954,7 +978,9 @@ Item {
     NumberAnimation { target: island; property: "glassEnergy"; to: 0; duration: 520; easing.type: Easing.OutCubic }
   }
   function glassModeMotion() {
-    if (mode === "expanded") { wobble(0.035); flash() }
+    // Opening, the size spring is the motion; the glass must not stretch away
+    // from the card's outline and colors.
+    if (mode === "expanded") { wobble(0); flash() }
     else if (mode === "peek") wobble(0.03)
     else wobble(-0.025)
   }
@@ -1009,16 +1035,11 @@ Item {
   readonly property int expandedW: cfg("expandedWidth")
 
   // The layer surface is only as big as the island can get: its open width
-  // plus room for the shadow, shake and jelly, and short while closed, tall
-  // only while open (and a moment after, for the closing spring). Anything
-  // that composites the surface (Hyprland's blur, HyprGlass) then works on
-  // that area instead of a full-width 720 px band.
-  readonly property bool expandedNow: mode === "expanded"
-  onExpandedNowChanged: if (!expandedNow) tallHold.restart()
-  Timer { id: tallHold; interval: 900 }
+  // plus room for the shadow, shake and jelly. Its size never changes:
+  // resizing it as the island opens makes the compositor stretch the old
+  // frame over the new size, which squashes the island for an instant.
   readonly property int surfaceW: expandedW + 180
-  readonly property int surfaceH: expandedNow || tallHold.running || !introDone ? 720
-    : Math.max(topY, 0) + Math.max(compactH, 64) + 72
+  readonly property int surfaceH: 720
   readonly property bool hovered: hover.hovered
   // Split in two, each half reacts on its own: no whole-island grow or lean;
   // the half under the pointer lights up and hovering opens its agent.
@@ -1129,6 +1150,8 @@ Item {
     function shelfAdd(path: string): string { return island.shelf.addUrls([path]) > 0 ? "ok" : "invalid" }
     function notify(title: string, subtitle: string): string { island.peek("bell", title, subtitle, Theme.fg, 3000); return "ok" }
     function shortcut(index: string): string { island.runShortcut(island.shortcuts[Number(index)]); return "ok" }
+    function calendar(): string { if (!BarRoom.calendar) return "no-bar-widget"; BarRoom.calendar(); return "ok" }
+    function budsPreview(on: string): string { budsService.preview = on !== "off"; if (budsService.preview) island.openPage("buds", "key"); return "ok" }
     function events(): string {
       var out = []
       var log = island.agents.eventLog
@@ -1476,8 +1499,8 @@ Item {
             // Clear while compact; milkier when open, so dark text stays
             // readable even over a dark window behind (no adaptive vibrancy here).
             ? Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, Math.max(0.08, Math.min(0.95,
-                (Number(island.cfg("glassOpacityLight")) || 0.26) + (island.mode === "compact" ? 0.10 : 0.48))))
-            : Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, Math.max(0.36, Math.min(0.95, Number(island.cfg("glassOpacity")) || 0.56)))
+                (island.themed ? 0.72 : Number(island.cfg("glassOpacityLight")) || 0.26) + (island.mode === "compact" ? 0.10 : 0.48))))
+            : Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, Math.max(0.36, Math.min(0.95, island.themed ? 0.84 : Number(island.cfg("glassOpacity")) || 0.56)))
           dark: Theme.light && !island.hyprGlassOn
           rim: island.hyprGlassOn ? 0 : 1
           light: island.glassLight
@@ -1492,6 +1515,20 @@ Item {
         // pixel-sharp at fractional scales. `clip` is a scissor rectangle:
         // content keeps clear of the rounded corners.
         Rectangle {
+          id: glassOutline
+          // Themed, the accent outlines the glass, stretching with it.
+          visible: island.glassOn && island.themed && !island.halvesOn
+          z: 1
+          x: -liquid.jw / 2
+          y: -liquid.jh / 2
+          width: shape.width + liquid.jw
+          height: shape.height + liquid.jh
+          radius: shape.radius
+          color: "transparent"
+          border.width: 1
+          border.color: Theme.edge
+        }
+        Rectangle {
           id: shape
           clip: true
           width: island.targetW
@@ -1499,7 +1536,7 @@ Item {
           radius: island.targetR
           color: island.halvesOn || island.glassOn ? "transparent" : Theme.bg
           border.width: island.halvesOn || island.glassOn ? 0 : 1
-          border.color: island.mode === "compact" ? Theme.edge : Theme.ink(Theme.light ? 0.14 : 0.10)
+          border.color: island.mode === "compact" || island.themed ? Theme.edge : Theme.ink(Theme.light ? 0.14 : 0.10)
           antialiasing: true
 
           Behavior on width {
@@ -1521,11 +1558,12 @@ Item {
           // offscreen, the text above stays sharp.
           Item {
             id: musicBackdrop
-            anchors.fill: parent
-            // Opening onto the music page, the colors come in with the card
-            // as it grows (no black first). Between tabs they cross-fade
-            // quickly. Closing, they vanish at once, so nothing is drawn
-            // while the card shrinks into the compact island.
+            x: island.glassOn ? -liquid.jw / 2 : 0
+            y: island.glassOn ? -liquid.jh / 2 : 0
+            width: parent.width + (island.glassOn ? liquid.jw : 0)
+            height: parent.height + (island.glassOn ? liquid.jh : 0)
+            // The colors bloom while the card grows and drain as it shrinks;
+            // between tabs they cross-fade.
             readonly property bool expanded: island.mode === "expanded"
             readonly property bool on: island.cfg("ambient") && expanded
               && island.page === "music" && island.music.available
@@ -1535,8 +1573,7 @@ Item {
             opacity: on ? (island.hyprGlassOn ? 0.6 : 1) : 0
             visible: opacity > 0.005
             Behavior on opacity {
-              enabled: musicBackdrop.expanded
-              NumberAnimation { duration: Theme.ms(280); easing.type: Easing.OutCubic }
+              NumberAnimation { duration: Theme.ms(musicBackdrop.expanded ? 300 : 170); easing.type: Easing.OutQuad }
             }
 
             // Dark: deepened so white text reads; light: washed out so dark
@@ -1599,7 +1636,7 @@ Item {
               visible: false
               // Kept ready while the card is open, so a fade-in never starts
               // with an unblurred frame.
-              layer.enabled: musicBackdrop.expanded
+              layer.enabled: island.music.available || musicBackdrop.visible
               // Rendered small and scaled up: blurring a low-resolution
               // texture gives the very soft, edgeless look.
               layer.textureSize: Qt.size(Math.max(8, Math.round(width / 8)), Math.max(8, Math.round(height / 8)))
@@ -1629,7 +1666,7 @@ Item {
               anchors.fill: parent
               radius: shape.radius
               visible: false
-              layer.enabled: musicBackdrop.expanded
+              layer.enabled: island.music.available || musicBackdrop.visible
             }
             MultiEffect {
               anchors.fill: parent
@@ -1681,7 +1718,12 @@ Item {
             onClicked: mouseEvent => {
               if (island.mode === "expanded") return
               if (mouseEvent.button === Qt.MiddleButton && island.primary === "music") { music.togglePlaying(); return }
-              if (mouseEvent.button === Qt.RightButton) { island.openPage("home", "pointer"); return }
+              if (mouseEvent.button === Qt.RightButton) {
+                // The bar widget (BarGap.qml) hosts Omarchy's calendar under the island.
+                if (BarRoom.calendar) BarRoom.calendar()
+                else island.openPage("home", "pointer")
+                return
+              }
               var target = island.mode === "peek" && island.peekData.target ? island.peekData.target : island.defaultPage()
               island.openPage(target, "pointer")
             }
@@ -1757,6 +1799,7 @@ Item {
                 case "permission": return permissionPage.implicitHeight
                 case "timer": return timerPage.implicitHeight
                 case "shelf": return shelfPage.implicitHeight
+                case "buds": return budsPage.implicitHeight
                 default: return homePage.implicitHeight
               }
             }
@@ -1767,6 +1810,7 @@ Item {
             PermissionPage { slide: island.pageSlide; id: permissionPage; island: island; width: parent.width; shown: pageStack.open && island.page === "permission" }
             TimerPage { slide: island.pageSlide; id: timerPage; island: island; width: parent.width; shown: pageStack.open && island.page === "timer" }
             ShelfPage { slide: island.pageSlide; id: shelfPage; island: island; width: parent.width; shown: pageStack.open && island.page === "shelf" }
+            BudsPage { slide: island.pageSlide; id: budsPage; island: island; width: parent.width; shown: pageStack.open && island.page === "buds" }
           }
         }
 
@@ -1802,6 +1846,28 @@ Item {
         anchor: stage
         side: -1
         activity: island.tertiary
+      }
+      ArtFlight {
+        id: artFlight
+        z: 2
+        anchors.fill: parent
+        island: island
+        stage: stage
+        rightBubble: rightBubble
+        leftBubble: leftBubble
+        property string lastMode: "compact"
+        Connections {
+          target: island
+          function onModeChanged() {
+            var was = artFlight.lastMode
+            artFlight.lastMode = island.mode
+            if (island.mode === "expanded" && was === "compact" && island.page === "music") artFlight.open()
+            else if (island.mode === "compact" && was === "expanded" && island.page === "music") artFlight.close()
+            else artFlight.cancel()
+          }
+          function onPageChanged() { if (island.mode === "expanded" && island.page !== "music") artFlight.cancel() }
+        }
+        Binding { target: island; property: "artFlying"; value: artFlight.active }
       }
       Item { id: rightHit; x: rightBubble.x; y: rightBubble.y; width: rightBubble.width; height: rightBubble.height }
       Item { id: leftHit; x: leftBubble.x; y: leftBubble.y; width: leftBubble.width; height: leftBubble.height }

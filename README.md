@@ -1,4 +1,4 @@
-# Dynamic Island for Omarchy
+# Dynamic Island Plus for Omarchy
 
 [Türkçe](README.tr.md)
 
@@ -7,6 +7,12 @@ shape that springs open, splits into bubbles and shakes like the real thing, wit
 timers, screen recording, a file shelf, launch shortcuts, and your **coding agent** sessions
 (Claude Code, Codex, Antigravity CLI, OpenCode), including approving or denying tool permissions
 right from the island.
+
+> A fork of [Dynamic Island](https://github.com/ofa14-prog/omarchy-dynamic-island) by
+> [Ömer Faruk Altıntaş](https://github.com/ofa14-prog), who built the island itself. This version adds
+> a look that follows the Omarchy theme, the Claude mascot, new opening and closing animations,
+> Bluetooth and network banners, a Galaxy Buds page, and a bar widget that lets the widgets beside
+> the island slide aside. Use one or the other, not both. The screenshots are the original's.
 
 ![Dynamic Island](preview.png)
 
@@ -106,6 +112,13 @@ Liquid Glass shots are taken with the optional [HyprGlass](#real-liquid-glass-wi
   button next to the flag on Home (saved as `appearance` and `glass`). Four looks: solid black,
   dark smoky glass, solid white, and clear light glass (clear while closed, milkier when open so
   text stays readable; `glassOpacityLight` tunes it).
+- **Omarchy theme**: a third appearance that takes the current theme's bar color, text, accent and
+  status colors and follows theme switches live. Colors too faint to read are adjusted, and a light
+  theme gets the light island.
+- **Galaxy Buds**: while they are connected, a Buds page with both batteries and the case's, noise
+  control, the ambient level and find my earbuds. It talks to
+  [GalaxyBudsClient](https://github.com/timschneeb/GalaxyBudsClient) (optional) and starts it
+  minimized if it is not running; `"galaxyBuds": false` turns it off.
 - **Home**: time, date and battery; a usage card per installed agent (its mark and two rings,
   5-hour and weekly, like Claude Code's; running agents first; click one to open it); and a
   grid of shortcuts to your *default* agent, editor, browser, file manager and terminal (with their
@@ -200,7 +213,7 @@ island never takes you to the terminal, for any agent. Answering in the terminal
 |---|---|
 | Hover | Grows slightly and leans toward the pointer (split in two: the half under the pointer lights up). Set `"hoverExpand": true` to also open on hover |
 | Click | Opens (the shape sinks while pressed) |
-| Right-click | Home page |
+| Right-click | Home page, or Omarchy's calendar with the island's [bar widget](#keep-your-bars-widgets-beside-the-island) in the bar |
 | Middle-click on music | Play / pause |
 | Scroll on the compact island | Volume |
 | Scroll on the open island | Next / previous tab (down or right: next), one per notch: scroll faster to skip several. The live feed keeps its own scroll |
@@ -223,6 +236,7 @@ Keyboard while the island has focus: `Esc` close or deny · `Enter`/`Y` allow ·
     the sound; without it the light holds still
   - `sound-theme-freedesktop`: the chime when a timer ends; without it the timer ends silently
     (the notification still shows)
+  - [GalaxyBudsClient](https://github.com/timschneeb/GalaxyBudsClient): the Galaxy Buds page
   - any of the agents above
 
 Nothing is installed or changed on your system when you enable the plugin. Connecting an agent
@@ -231,8 +245,8 @@ and making room in the bar are separate, explicit steps (below), and both can be
 ## Install
 
 ```sh
-omarchy plugin add https://github.com/ofa14-prog/omarchy-dynamic-island.git
-omarchy plugin enable io.github.ofa14-prog.dynamic-island
+omarchy plugin add https://github.com/ZakariaElkhadir/omarchy-dynamic-island.git
+omarchy plugin enable io.github.zakariaelkhadir.dynamic-island
 ```
 
 ### Recommended setup
@@ -243,7 +257,7 @@ widgets in the center, the island's Home page shows a **Set up** card that does 
 nothing changes until you press it. From a terminal:
 
 ```sh
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-bar-setup --recommended
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-bar-setup --recommended
 # only clear the center, keep your bar: …/bin/dynamic-island-bar-setup
 # undo (restores your previous bar and layout): …/bin/dynamic-island-bar-setup --undo
 ```
@@ -260,8 +274,8 @@ widget, an empty space that is always as wide as the island, in the center, and 
 bar's `centerBegin` and `centerEnd` sections slide aside as the island grows and back as it shrinks.
 
 ```sh
-omarchy bar put io.github.ofa14-prog.dynamic-island --section center
-omarchy bar move io.github.ofa14-prog.dynamic-island --section center
+omarchy bar put io.github.zakariaelkhadir.dynamic-island --section center
+omarchy bar move io.github.zakariaelkhadir.dynamic-island --section center
 omarchy bar move omarchy.clock --section centerEnd   # or any other widget still in the center
 ```
 
@@ -272,7 +286,7 @@ Connect your agents, either with the **Connect** button on the island's agent pa
 default agent) or:
 
 ```sh
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-agent-setup claude codex
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-agent-setup claude codex
 # any of: claude codex antigravity opencode all · --remove … · --status
 ```
 
@@ -316,6 +330,8 @@ Optional `~/.config/omarchy/dynamic-island.json`; changes apply live.
 | `autoExpandPermission` | `true` | Open on Claude permission requests |
 | `hideOnFullscreen` | `true` | Hide over fullscreen windows (alerts still show) |
 | `peekOnTrackChange` / `peekOnAgentDone` | `true` | |
+| `appearance` / `glass` | `"dark"` / `true` | `"dark"`, `"light"` or `"theme"` (follow the Omarchy theme); Liquid Glass on or off |
+| `galaxyBuds` | `true` | Buds page while Galaxy Buds are connected; needs GalaxyBudsClient |
 | `peekOnConnection` | `true` | Banner when a Bluetooth device, Wi-Fi, Ethernet or VPN connects or disconnects |
 | `claudeMascot` | `true` | The Claude mascot acts out what Claude Code is doing; `false` keeps its spinner |
 | `agentQuietSeconds` | `180` | A busy turn with no sign of life for this long shows as "quiet" |
@@ -443,9 +459,9 @@ to OpenCode's events and answers permissions through its API. Nothing leaves you
 ## Uninstall
 
 ```sh
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-agent-setup --remove all
-~/.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/bin/dynamic-island-bar-setup --undo
-omarchy plugin remove io.github.ofa14-prog.dynamic-island
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-agent-setup --remove all
+~/.config/omarchy/plugins/io.github.zakariaelkhadir.dynamic-island/bin/dynamic-island-bar-setup --undo
+omarchy plugin remove io.github.zakariaelkhadir.dynamic-island
 ```
 
 ## Credits

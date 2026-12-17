@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "io.github.ofa14-prog.dynamic-island",
-  "name": "Dynamic Island",
-  "version": "1.20.6",
-  "author": "Ömer Faruk Altıntaş",
+  "id": "io.github.zakariaelkhadir.dynamic-island",
+  "name": "Dynamic Island Plus",
+  "version": "2.0.0",
+  "author": "Zakaria Elkhadir",
   "license": "MIT",
-  "description": "An Apple-style Dynamic Island in the middle of the Omarchy bar: spring animations, now playing, timers, screen recording, a file shelf, launch shortcuts, and live coding-agent sessions (Claude Code, Codex, Antigravity CLI, OpenCode) with permission approve/deny right from the island.",
+  "description": "A Dynamic Island for the Omarchy bar that follows your theme: now playing with the album cover flying into the card, timers, screen recording, a file shelf, Bluetooth and network banners, Galaxy Buds controls, and live coding-agent sessions with permission approve/deny, acted out by a Claude mascot. Based on Dynamic Island by Ömer Faruk Altıntaş.",
   "kinds": [
     "service",
     "bar-widget"
@@ -23,5 +23,5 @@
   },
   "icon": "assets/icon.svg",
   "preview": "preview.png",
-  "homepage": "https://github.com/ofa14-prog/omarchy-dynamic-island"
+  "homepage": "https://github.com/ZakariaElkhadir/omarchy-dynamic-island"
 }
