@@ -5,15 +5,24 @@
 #   --key presses one key at the session's prompt (answering Antigravity's
 #   permission prompt from the island); no message, no Enter.
 #   pids: the hook's ancestor chain. The message is read from stdin and only
-#   ever passed on through stdin (tmux load-buffer, wtype -): never as a
-#   command-line argument, which any local user could read from /proc.
+#   ever passed on through stdin or a socket (tmux load-buffer, Hyprland's
+#   socket, wtype -): never as a command-line argument, which any local user
+#   could read from /proc.
 #
 #   inside tmux  the text goes straight to the session's pane, in the
 #                background: no window changes focus
-#   otherwise    the session's terminal window is focused and the text typed
-#                into it (wtype), then Enter
+#   otherwise    every key goes to the session's own terminal window, aimed
+#                at its address (bin/dynamic-island-keys), then Enter, also
+#                aimed at it: nothing is focused and no other window can get
+#                the text or the Enter, whatever you do meanwhile
+#   draft        when a character has no key on the active layout (emoji,
+#                another script) or Hyprland has no send_shortcut: the window
+#                is focused and the text typed there, a little at a time,
+#                only while it still has focus. Enter is never pressed: you
+#                send it yourself, in that terminal
 #
-# Exit status: 0 sent, 1 no session window found, 2 nothing to type with.
+# Exit status: 0 sent, 1 no session window found or sending failed,
+#              2 nothing to type with, 3 left as a draft (not sent).
 
 key=""
 if [[ ${1:-} == --key ]]; then
@@ -47,26 +56,37 @@ for sock in "${TMUX_TMPDIR:-/tmp}/tmux-$(id -u)"/*; do
   done < <(tmux -S "$sock" list-panes -a -F '#{pane_pid} #{pane_id}' 2>/dev/null)
 done
 
-# ---- a key for the prompt: sent straight to the session's own window with
-# Hyprland's send_shortcut, which does not focus it, so answering from the
-# island never pulls you away from what you are doing.
-if [[ -n $key ]]; then
-  win=$("$(dirname "$(realpath "$0")")/dynamic-island-focus" --find "$@") || exit 1
-  hyprctl dispatch "hl.dsp.send_shortcut({ mods = \"\", key = \"$key\", window = \"address:$win\" })" 2>/dev/null | grep -qx ok && exit 0
-  # Older Hyprland: fall back to focusing the window and typing.
-fi
-
-# ---- terminal window: focus it, then type
-command -v wtype >/dev/null || exit 2
+bin=$(dirname "$(realpath "$0")")
 # Only the session's own window, never a guess: typing into the wrong
 # window would send your message somewhere else.
-target=$("$(dirname "$(realpath "$0")")/dynamic-island-focus" --exact "$@") || exit 1
+target=$("$bin/dynamic-island-focus" --find "$@") || exit 1
+
+# ---- a key for the prompt, straight to the session's window: answering from
+# the island never pulls you away from what you are doing. No fallback: a key
+# typed into whatever has focus could answer some other prompt.
+if [[ -n $key ]]; then
+  "$bin/dynamic-island-keys" --key "$key" "$target"
+  exit $(( $? == 0 ? 0 : 1 ))
+fi
+
+# ---- the message, key by key to that window, then Enter
+printf '%s' "$text" | "$bin/dynamic-island-keys" --submit "$target"
+case $? in
+  0) exit 0 ;;
+  3) ;;          # cannot be typed that way: leave it as a draft
+  *) exit 1 ;;
+esac
+
+# ---- draft: focus the window and type while it keeps focus; no Enter
+command -v wtype >/dev/null || exit 2
+hyprctl dispatch "hl.dsp.focus({ window = \"address:$target\" })" >/dev/null 2>&1 ||
+  hyprctl dispatch focuswindow "address:$target" >/dev/null
 # Let the island hand keyboard focus back and the window come forward.
 sleep 0.35
-active=$(hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty')
-[[ $active == "$target" ]] || exit 1
-if [[ -n $key ]]; then
-  [[ $key == Escape ]] && exec wtype -k Escape
-  exec wtype "$key"
-fi
-printf '%s' "$text" | wtype - && sleep 0.15 && wtype -k Return
+export LC_ALL=C.UTF-8   # slices below count characters, not bytes
+for (( i = 0; i < ${#text}; i += 24 )); do
+  active=$(hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty')
+  [[ $active == "$target" ]] || exit 1
+  printf '%s' "${text:i:24}" | wtype - || exit 1
+done
+exit 3

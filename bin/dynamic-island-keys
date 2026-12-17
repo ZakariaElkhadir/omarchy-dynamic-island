@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Type text into one Hyprland window without focusing it.
+
+Usage: dynamic-island-keys [--submit] <window-address>  < text
+       dynamic-island-keys --key <1|2|Escape|Return> <window-address>
+
+Every key goes to the given window only, with Hyprland's send_shortcut aimed
+at its address: no other window can receive the text or the Enter, whatever
+has focus meanwhile. Characters are turned into key presses (keycode plus
+Shift/AltGr) on the active keyboard layout, read with libxkbcommon.
+
+The text is read from stdin and goes to Hyprland over its socket, never on a
+command line: process arguments are visible to every local user.
+
+Exit status: 0 sent; 3 nothing sent, because a character has no key on the
+active layout (emoji, another script), this Hyprland lacks send_shortcut,
+or a virtual keyboard's keymap is in use until the next real key press;
+1 the window or Hyprland failed (part of the text may have been typed, but
+--submit never presses Enter after a failure).
+"""
+import ctypes
+import ctypes.util
+import json
+import os
+import socket
+import sys
+import time
+
+CHUNK = 200          # key presses per Hyprland request
+SUBMIT_DELAY = 0.15  # lets the agent's prompt take the text before Enter
+
+
+def hypr(request):
+    sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
+    run = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    if not sig:
+        raise OSError("not in a Hyprland session")
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(5)
+        s.connect(f"{run}/hypr/{sig}/.socket.sock")
+        s.sendall(request.encode())
+        out = b""
+        while chunk := s.recv(65536):
+            out += chunk
+    return out.decode(errors="replace")
+
+
+def press(window, mods, key):
+    return ('dispatch hl.dsp.send_shortcut({ mods = "%s", key = "%s", window = "address:%s" })'
+            % (mods, key, window))
+
+
+def supported():
+    """Key presses can go out as planned: this Hyprland has send_shortcut (Lua
+    dispatchers), and the keymap it sends with is the keyboard's own. A press
+    aimed at a window that cannot exist is then refused for the window, not
+    the dispatcher or the key. After a virtual keyboard has typed (wtype…),
+    Hyprland keeps that tool's tiny keymap until the next real key press:
+    keycodes would mean other characters, and F12, which every real keyboard
+    has, is not in it."""
+    return "window not found" in hypr(press("0x0", "", "F12"))
+
+
+def send(window, keys):
+    """Sends (mods, key) presses in order. True when every one was taken."""
+    for i in range(0, len(keys), CHUNK):
+        part = keys[i:i + CHUNK]
+        reply = hypr("[[BATCH]]" + ";".join(press(window, m, k) for m, k in part))
+        if [line for line in reply.split("\n") if line.strip()] != ["ok"] * len(part):
+            return False
+    return True
+
+
+# ---- keyboard layout -> character map (libxkbcommon)
+
+class RuleNames(ctypes.Structure):
+    _fields_ = [(n, ctypes.c_char_p) for n in ("rules", "model", "layout", "variant", "options")]
+
+
+# xkb modifier names -> Hyprland's names; a level that needs anything else
+# (Control, Lock…) is not used for typing.
+MODS = {"Shift": "SHIFT", "Mod5": "MOD5", "LevelThree": "MOD5"}
+
+
+def option(name):
+    try:
+        v = json.loads(hypr("j/getoption input:" + name))
+        return v.get("str") or ""
+    except (OSError, ValueError):
+        return ""
+
+
+def active_layout():
+    try:
+        kbs = json.loads(hypr("j/devices")).get("keyboards", [])
+    except (OSError, ValueError):
+        return 0
+    main = [k for k in kbs if k.get("main")] or kbs
+    return int(main[0].get("active_layout_index", 0)) if main else 0
+
+
+def keymap_chars():
+    """{character: (mods, "code:N")} for the active layout, or None."""
+    path = ctypes.util.find_library("xkbcommon")
+    if not path:
+        return None
+    x = ctypes.CDLL(path)
+    x.xkb_context_new.restype = ctypes.c_void_p
+    x.xkb_keymap_new_from_names.restype = ctypes.c_void_p
+    x.xkb_keymap_new_from_names.argtypes = [ctypes.c_void_p, ctypes.POINTER(RuleNames), ctypes.c_int]
+    x.xkb_keymap_min_keycode.argtypes = x.xkb_keymap_max_keycode.argtypes = [ctypes.c_void_p]
+    x.xkb_keymap_num_levels_for_key.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32]
+    x.xkb_keymap_num_layouts.argtypes = [ctypes.c_void_p]
+    syms_p = ctypes.POINTER(ctypes.c_uint32)
+    x.xkb_keymap_key_get_syms_by_level.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+                                                    ctypes.c_uint32, ctypes.POINTER(syms_p)]
+    x.xkb_keymap_key_get_mods_for_level.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
+                                                     ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32),
+                                                     ctypes.c_size_t]
+    x.xkb_keymap_key_get_mods_for_level.restype = ctypes.c_size_t
+    x.xkb_keymap_num_mods.argtypes = [ctypes.c_void_p]
+    x.xkb_keymap_mod_get_name.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    x.xkb_keymap_mod_get_name.restype = ctypes.c_char_p
+    x.xkb_keysym_to_utf32.argtypes = [ctypes.c_uint32]
+    x.xkb_keysym_to_utf32.restype = ctypes.c_uint32
+    x.xkb_keysym_get_name.argtypes = [ctypes.c_uint32, ctypes.c_char_p, ctypes.c_size_t]
+    name = ctypes.create_string_buffer(64)
+
+    ctx = x.xkb_context_new(0)
+    if not ctx:
+        return None
+    names = {n: option("kb_" + n) for n in ("rules", "model", "layout", "variant", "options")}
+    keymap = None
+    # Options last to go: one this libxkbcommon does not know (a distro's own)
+    # makes the whole keymap fail, and options rarely move printable keys.
+    for drop in ((), ("options",)):
+        rn = RuleNames(*[None if n in drop or not names[n] else names[n].encode()
+                         for n in ("rules", "model", "layout", "variant", "options")])
+        keymap = x.xkb_keymap_new_from_names(ctx, ctypes.byref(rn), 0)
+        if keymap:
+            break
+    if not keymap:
+        return None
+
+    layout = active_layout()
+    if layout >= x.xkb_keymap_num_layouts(keymap):
+        layout = 0
+    mod_names = [(x.xkb_keymap_mod_get_name(keymap, i) or b"").decode()
+                 for i in range(x.xkb_keymap_num_mods(keymap))]
+
+    chars, best = {}, {}
+    masks = (ctypes.c_uint32 * 8)()
+    for code in range(x.xkb_keymap_min_keycode(keymap), x.xkb_keymap_max_keycode(keymap) + 1):
+        for level in range(x.xkb_keymap_num_levels_for_key(keymap, code, layout)):
+            syms = syms_p()
+            if x.xkb_keymap_key_get_syms_by_level(keymap, code, layout, level, ctypes.byref(syms)) != 1:
+                continue
+            cp = x.xkb_keysym_to_utf32(syms[0])
+            if cp < 0x20 or cp == 0x7f:
+                continue
+            ch = chr(cp)
+            for j in range(x.xkb_keymap_key_get_mods_for_level(keymap, code, layout, level, masks, 8)):
+                names_ = [mod_names[b] for b in range(len(mod_names)) if masks[j] >> b & 1]
+                if any(n not in MODS for n in names_):
+                    continue
+                hypr_mods = " ".join(sorted({MODS[n] for n in names_}))
+                # The main block first: keycodes past 255 are special keys (a
+                # phone keypad's "#"…) that terminals may ignore, and keypad
+                # keys turn into escape codes in a terminal's keypad mode.
+                x.xkb_keysym_get_name(syms[0], name, 64)
+                rank = (code > 255, name.value.startswith(b"KP_"), len(names_), code)
+                if ch not in best or rank < best[ch]:
+                    best[ch] = rank
+                    chars[ch] = (hypr_mods, f"code:{code}")
+    return chars
+
+
+def main(argv):
+    if len(argv) == 3 and argv[0] == "--key":
+        key, window = argv[1], argv[2]
+        if key not in ("1", "2", "Escape", "Return"):
+            return 1
+        try:
+            if not supported():
+                return 3
+            return 0 if send(window, [("", key)]) else 1
+        except OSError:
+            return 1
+
+    submit = bool(argv) and argv[0] == "--submit"
+    if submit:
+        argv = argv[1:]
+    if len(argv) != 1 or not argv[0].startswith("0x"):
+        print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
+        return 1
+    window = argv[0]
+    text = sys.stdin.buffer.read(65536).decode("utf-8", errors="replace")
+    if not text:
+        return 1
+
+    try:
+        if not supported():
+            return 3
+        chars = keymap_chars()
+    except OSError:
+        return 3
+    if not chars or any(c not in chars for c in text):
+        return 3
+
+    try:
+        if not send(window, [chars[c] for c in text]):
+            return 1
+        if submit:
+            time.sleep(SUBMIT_DELAY)
+            if not send(window, [("", "Return")]):
+                return 1
+    except OSError:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

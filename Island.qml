@@ -475,10 +475,11 @@ Item {
 
   Connections {
     target: agentsSvc
-    function onMessageSent(sessionId, ok) {
+    function onMessageSent(sessionId, result) {
       var s = agentsSvc.sessions[sessionId]
       var name = s ? (s.project || island.profile(s.agent).name) : ""
-      if (ok) island.peek("agent:" + (s ? s.agent : island.agentId), I18n.t("Mesaj gönderildi"), name, Theme.green, 1500)
+      if (result === "sent") island.peek("agent:" + (s ? s.agent : island.agentId), I18n.t("Mesaj gönderildi"), name, Theme.green, 1500)
+      else if (result === "draft") island.peek("terminal", I18n.t("Taslak olarak bırakıldı"), I18n.t("Göndermek için terminalde Enter'a bas"), Theme.orange, 3200)
       else island.peek("terminal", I18n.t("Gönderilemedi"), I18n.t("Oturumun terminal penceresi bulunamadı"), Theme.red, 2600)
     }
   }

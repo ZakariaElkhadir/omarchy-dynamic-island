@@ -4,6 +4,12 @@
 #   --exact  only the session's own window: no fallback (used before typing,
 #            so text can never land in some other window)
 #   --find   like --exact, but only print the window address: no focus
+#
+# A terminal that runs every window from one process (Ghostty, foot --server,
+# kitty --single-instance…) owns several windows with the same pid, so the
+# pid alone does not say which one is the session's. Then the session's own
+# terminal is given a unique title for a moment (an OSC 2 written to its tty)
+# and the window showing that title is the one; the title is put back after.
 
 exact=0 find_only=0
 [[ $1 == --find ]] && { exact=1; find_only=1; shift; }
@@ -11,17 +17,58 @@ exact=0 find_only=0
 
 clients=$(hyprctl clients -j 2>/dev/null) || exit 1
 
-address=""
+address="" owner=""
 for pid in "$@"; do
   [[ $pid =~ ^[0-9]+$ ]] || continue
   address=$(jq -r --argjson p "$pid" 'first(.[] | select(.pid == $p)).address // empty' <<<"$clients")
-  [[ -n $address ]] && break
+  [[ -n $address ]] && { owner=$pid; break; }
 done
 
-# Single-process terminals (one server, many windows) never match the chain;
-# fall back to the window Omarchy launches agents in.
+# The tty of the session: the first process in the chain that has one.
+session_tty() {
+  local pid tty
+  for pid in "$@"; do
+    [[ $pid =~ ^[0-9]+$ ]] || continue
+    tty=$(ps -o tty= -p "$pid" 2>/dev/null | tr -d ' ')
+    if [[ $tty == pts/* && -O /dev/$tty && -w /dev/$tty ]]; then
+      echo "/dev/$tty"
+      return 0
+    fi
+  done
+  return 1
+}
+
+if [[ -n $owner ]] &&
+   (( $(jq --argjson p "$owner" '[.[] | select(.pid == $p)] | length' <<<"$clients") > 1 )); then
+  address=""
+  if tty=$(session_tty "$@"); then
+    marker="dynamic-island-$$-$RANDOM$RANDOM"
+    printf '\033]2;%s\007' "$marker" >"$tty"
+    for _ in {1..20}; do
+      sleep 0.05
+      found=$(hyprctl clients -j 2>/dev/null) || break
+      address=$(jq -r --argjson p "$owner" --arg t "$marker" \
+        'first(.[] | select(.pid == $p and .title == $t)).address // empty' <<<"$found")
+      [[ -n $address ]] && break
+    done
+    # Put the title back as it was (the agent also sets it again on its own).
+    if [[ -n $address ]]; then
+      title=$(jq -r --arg a "$address" 'first(.[] | select(.address == $a)).title // empty' <<<"$clients")
+    else
+      title=""
+    fi
+    printf '\033]2;%s\007' "${title//[$'\001'-$'\037'$'\177']/}" >"$tty"
+  fi
+fi
+
+# Only for focusing, never before typing: a single-process terminal whose
+# window could not be told apart gets its first window, and a chain that
+# reaches no window the one Omarchy launches agents in.
 if [[ -z $address && $exact == 0 ]]; then
-  address=$(jq -r 'first(.[] | select(.initialClass == "org.omarchy.agent")).address // empty' <<<"$clients")
+  [[ -n $owner ]] &&
+    address=$(jq -r --argjson p "$owner" 'first(.[] | select(.pid == $p)).address // empty' <<<"$clients")
+  [[ -z $address ]] &&
+    address=$(jq -r 'first(.[] | select(.initialClass == "org.omarchy.agent")).address // empty' <<<"$clients")
 fi
 
 [[ -n $address ]] || exit 1

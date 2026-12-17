@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.zakariaelkhadir.dynamic-island",
   "name": "Dynamic Island Plus",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "Zakaria Elkhadir",
   "license": "MIT",
   "description": "A Dynamic Island for the Omarchy bar that follows your theme: now playing with the album cover flying into the card, timers, screen recording, a file shelf, Bluetooth and network banners, Galaxy Buds controls, and live coding-agent sessions with permission approve/deny, acted out by a Claude mascot. Based on Dynamic Island by Ömer Faruk Altıntaş.",

@@ -858,11 +858,13 @@ Item {
   }
 
   // Types a message at the session's prompt (bin/dynamic-island-send): in
-  // the background through tmux when the session runs there, otherwise by
-  // focusing its terminal and typing. A busy Claude Code queues it for after
-  // the current step. Not while a permission or question is open there: its
+  // the background through tmux when the session runs there, otherwise key
+  // by key to its terminal window without focusing it (or left there as a
+  // draft when it cannot be typed that way). A busy Claude Code queues it for
+  // after the current step. Not while a permission or question is open there: its
   // terminal shows a menu, and typing would pick from it.
-  signal messageSent(string sessionId, bool ok)
+  // result: "sent", "draft" (typed, Enter left to the user) or "failed"
+  signal messageSent(string sessionId, string result)
   function canMessage(s) { return canPreview(s) && !hasPending(s.id) }
   function sendMessage(session, text) {
     var s = session || focusSession
@@ -886,7 +888,7 @@ Item {
       text = ""
       stdinEnabled = false     // closes stdin: the helper sees end of input
     }
-    onExited: code => bridge.messageSent(forId, code === 0)
+    onExited: code => bridge.messageSent(forId, code === 0 ? "sent" : code === 3 ? "draft" : "failed")
   }
 
   function openInEditor(session) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.1
+
+- Messages to an agent session (outside tmux) go only to that session's terminal window: every
+  key, and the Enter, is aimed at the window with Hyprland's `send_shortcut`, so nothing is
+  focused and a focus change meanwhile cannot send the text or the Enter anywhere else
+  (`bin/dynamic-island-keys`). Text with characters the active keyboard layout cannot type
+  (emoji, another script) is left as a draft in that terminal, typed only while it keeps focus,
+  and never submitted: the island says to press Enter there. Answering a prompt with a key no
+  longer falls back to typing into the focused window.
+- Terminals that run all their windows from one process (Ghostty, `foot --server`, kitty
+  `--single-instance`) no longer get the message in whichever of their windows comes first: the
+  session's window is found by giving its terminal a unique title for a moment. Focusing a
+  session's terminal picks the right window too.
+
 ## 2.0.0
 
 First release of Dynamic Island Plus, a fork of
