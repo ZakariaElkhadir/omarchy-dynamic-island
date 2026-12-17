@@ -43,7 +43,7 @@ OpenCode). Araç izinlerini doğrudan adadan onaylayabilir ya da reddedebilirsin
 | **Sayaç** | **Raf** |
 | <img src="screenshots/dark-glass/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/dark-glass/shelf.png" alt="Raf"> |
 
-Liquid Glass görüntüleri isteğe bağlı [HyprGlass](README.md#real-liquid-glass-with-hyprglass-optional) eklentisi yüklüyken çekildi; eklenti olmadan cam kırılmak yerine buzlu görünür.
+Liquid Glass görüntüleri isteğe bağlı [HyprGlass](GUIDE.md#real-liquid-glass-with-hyprglass-optional) eklentisi yüklüyken çekildi; eklenti olmadan cam kırılmak yerine buzlu görünür.
 
 <details>
 <summary>Tüm sayfalar: Koyu</summary>
@@ -276,12 +276,12 @@ müzik ışımasını HyprGlass'ın dokunmadığı ayrı bir katmana (`dynamic-i
 ve temada Liquid Glass seçiliyken açılır; Liquid Glass'ı kapatınca kapanır. Eklenti yoksa hiçbir
 şey değişmez. HyprGlass'ı Hyprland yapılandırmasında yalnızca `dynamic-island` katmanı için ayarlayın
 (yoksa duvar kâğıdı dahil tüm katmanlara uygular, GPU'yu yorar); örnek yapılandırma
-[İngilizce README'de](README.md#real-liquid-glass-with-hyprglass-optional).
+[İngilizce README'de](GUIDE.md#real-liquid-glass-with-hyprglass-optional).
 
 ## Ayarlar
 
 İsteğe bağlı `~/.config/omarchy/dynamic-island.json`; değişiklikler anında uygulanır. Tüm anahtarlar
-için [İngilizce README'deki tabloya](README.md#settings) bakın. Örnek:
+için [İngilizce README'deki tabloya](GUIDE.md#settings) bakın. Örnek:
 
 ```json
 { "language": "tr", "agent": "", "reduceMotion": false, "hoverDelay": 380 }
