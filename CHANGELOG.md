@@ -10,6 +10,10 @@
   or disconnecting peeks for a moment. Event-driven (Quickshell's Bluetooth service and
   `nmcli monitor`); `peekOnConnection` (default `true`) turns it off.
   Reicon icons for them added to `tools/build-icons.py`.
+- The Claude mascot in place of Claude Code's spinner glyph, acting out its state: walking
+  (thinking), lifting weights (tool), waving a flag (needs you), throwing confetti (done). Also in
+  the banners. Animations by Ayotomiwa Wale-Durojaye, used with permission (`icons/NOTICE.md`).
+  `claudeMascot: false` keeps the spinner.
 
 ## 1.20.6
 
