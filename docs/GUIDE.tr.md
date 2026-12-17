@@ -10,79 +10,19 @@ OpenCode). Araç izinlerini doğrudan adadan onaylayabilir ya da reddedebilirsin
 > [Ömer Faruk Altıntaş](https://github.com/ofa14-prog)'ın
 > [Dynamic Island](https://github.com/ofa14-prog/omarchy-dynamic-island) eklentisinin çatalıdır. Eklenenler:
 > Omarchy temasını izleyen görünüm, Claude maskotu, yeni açılış ve kapanış animasyonları, Bluetooth ve ağ
-> bildirimleri, Galaxy Buds sayfası ve bar bileşeni. İkisini birlikte kullanmayın. Aşağıdaki ekran görüntüleri özgün sürümdendir.
+> bildirimleri, Galaxy Buds sayfası ve bar bileşeni. İkisini birlikte kullanmayın.
 
 ![Dynamic Island](../preview.png)
 
-<p align="center"><a href="promo.mp4"><img src="promo.webp" width="800" alt="Dynamic Island tanıtımı: ada açılıyor, sayfaları ve dört görünümü"></a><br><sub>Tam kaliteli video için tıklayın (MP4, 32 sn). <a href="https://www.remotion.dev">Remotion</a> ile yapıldı.</sub></p>
-
 ## Ekran görüntüleri
 
-**Dört görünüm**: Koyu ya da Açık, her biri düz ya da Liquid Glass (Ana sayfada bayrağın yanındaki düğmeden).
+Retro 82 temasıyla **Omarchy teması** görünümü (Buds sayfası örnek veri gösterir).
 
-| Koyu | Açık |
-|---|---|
-| <img src="screenshots/dark/home.png" alt="Koyu"> | <img src="screenshots/light/home.png" alt="Açık"> |
-| **Koyu · Liquid Glass** | **Açık · Liquid Glass** |
-| <img src="screenshots/dark-glass/home.png" alt="Koyu · Liquid Glass"> | <img src="screenshots/light-glass/home.png" alt="Açık · Liquid Glass"> |
+<p align="center"><img src="screenshots/theme/compact.png" width="560" alt="Dynamic Island Plus"></p>
 
-**Kapalı**, her görünümde: ortada müzik, sayaç ve ajan baloncuklara ayrılmış.
-
-<p align="center"><img src="screenshots/dark/compact.png" width="560" alt="Koyu"></p>
-<p align="center"><img src="screenshots/light/compact.png" width="560" alt="Açık"></p>
-<p align="center"><img src="screenshots/dark-glass/compact.png" width="560" alt="Koyu · Liquid Glass"></p>
-<p align="center"><img src="screenshots/light-glass/compact.png" width="560" alt="Açık · Liquid Glass"></p>
-
-**Sayfalar** (varsayılan görünüm, Koyu · Liquid Glass):
-
-| Ana | Müzik |
-|---|---|
-| <img src="screenshots/dark-glass/home.png" alt="Ana sayfa"> | <img src="screenshots/dark-glass/music.png" alt="Müzik sayfası"> |
-| **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="screenshots/dark-glass/agent.png" alt="Ajan sayfası"> | <img src="screenshots/dark-glass/permission.png" alt="İzin isteği"> |
-| **Sayaç** | **Raf** |
-| <img src="screenshots/dark-glass/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/dark-glass/shelf.png" alt="Raf"> |
-
-Liquid Glass görüntüleri isteğe bağlı [HyprGlass](GUIDE.md#real-liquid-glass-with-hyprglass-optional) eklentisi yüklüyken çekildi; eklenti olmadan cam kırılmak yerine buzlu görünür.
-
-<details>
-<summary>Tüm sayfalar: Koyu</summary>
-
-| Ana | Müzik |
-|---|---|
-| <img src="screenshots/dark/home.png" alt="Ana sayfa"> | <img src="screenshots/dark/music.png" alt="Müzik sayfası"> |
-| **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="screenshots/dark/agent.png" alt="Ajan sayfası"> | <img src="screenshots/dark/permission.png" alt="İzin isteği"> |
-| **Sayaç** | **Raf** |
-| <img src="screenshots/dark/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/dark/shelf.png" alt="Raf"> |
-
-</details>
-
-<details>
-<summary>Tüm sayfalar: Açık</summary>
-
-| Ana | Müzik |
-|---|---|
-| <img src="screenshots/light/home.png" alt="Ana sayfa"> | <img src="screenshots/light/music.png" alt="Müzik sayfası"> |
-| **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="screenshots/light/agent.png" alt="Ajan sayfası"> | <img src="screenshots/light/permission.png" alt="İzin isteği"> |
-| **Sayaç** | **Raf** |
-| <img src="screenshots/light/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/light/shelf.png" alt="Raf"> |
-
-</details>
-
-<details>
-<summary>Tüm sayfalar: Açık · Liquid Glass</summary>
-
-| Ana | Müzik |
-|---|---|
-| <img src="screenshots/light-glass/home.png" alt="Ana sayfa"> | <img src="screenshots/light-glass/music.png" alt="Müzik sayfası"> |
-| **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="screenshots/light-glass/agent.png" alt="Ajan sayfası"> | <img src="screenshots/light-glass/permission.png" alt="İzin isteği"> |
-| **Sayaç** | **Raf** |
-| <img src="screenshots/light-glass/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/light-glass/shelf.png" alt="Raf"> |
-
-</details>
+| | | |
+|---|---|---|
+| <img src="screenshots/theme/home.png" alt="Home"> | <img src="screenshots/theme/timer.png" alt="Timer"> | <img src="screenshots/theme/buds.png" alt="Buds"> |
 
 ## Özellikler
 

@@ -20,84 +20,13 @@ right from the island.
 
 ## Screenshots
 
-**Omarchy theme** look, here with the Retro 82 theme: the Claude mascot at work, Home, Timer and Buds
-(sample data).
+**Omarchy theme** look with the Retro 82 theme (the Buds page shows sample data).
 
-<p align="center"><img src="screenshots/theme/compact.png" width="560" alt="Closed island in the bar with the Claude mascot"></p>
+<p align="center"><img src="screenshots/theme/compact.png" width="560" alt="Dynamic Island Plus"></p>
 
-| Home | Timer | Buds |
+| | | |
 |---|---|---|
-| <img src="screenshots/theme/home.png" alt="Home page in the Omarchy theme look"> | <img src="screenshots/theme/timer.png" alt="Timer page in the Omarchy theme look"> | <img src="screenshots/theme/buds.png" alt="Galaxy Buds page"> |
-
-The pictures and the video below are from the original Dynamic Island; those looks are included too.
-
-<p align="center"><a href="promo.mp4"><img src="promo.webp" width="800" alt="Dynamic Island promo: the island springs open, its pages and its four looks"></a><br><sub>Click for the full-quality video (MP4, 32 s). Made with <a href="https://www.remotion.dev">Remotion</a>.</sub></p>
-
-**Four looks**: Dark or Light, each solid or Liquid Glass (switch from the button next to the flag on Home).
-
-| Dark | Light |
-|---|---|
-| <img src="screenshots/dark/home.png" alt="Dark"> | <img src="screenshots/light/home.png" alt="Light"> |
-| **Dark · Liquid Glass** | **Light · Liquid Glass** |
-| <img src="screenshots/dark-glass/home.png" alt="Dark · Liquid Glass"> | <img src="screenshots/light-glass/home.png" alt="Light · Liquid Glass"> |
-
-**Closed**, in each look: music in the middle, a timer and the agent split off into bubbles.
-
-<p align="center"><img src="screenshots/dark/compact.png" width="560" alt="Dark"></p>
-<p align="center"><img src="screenshots/light/compact.png" width="560" alt="Light"></p>
-<p align="center"><img src="screenshots/dark-glass/compact.png" width="560" alt="Dark · Liquid Glass"></p>
-<p align="center"><img src="screenshots/light-glass/compact.png" width="560" alt="Light · Liquid Glass"></p>
-
-**Pages** (Dark · Liquid Glass, the default):
-
-| Home | Music |
-|---|---|
-| <img src="screenshots/dark-glass/home.png" alt="Home page: clock, battery, agent usage, shortcuts"> | <img src="screenshots/dark-glass/music.png" alt="Music page with artwork-colored backdrop"> |
-| **Agent: sessions, live feed, message box** | **Permission: allow / always / deny** |
-| <img src="screenshots/dark-glass/agent.png" alt="Agent page with two Claude Code sessions and the live feed"> | <img src="screenshots/dark-glass/permission.png" alt="Permission request for writing notes.md"> |
-| **Timer** | **Shelf** |
-| <img src="screenshots/dark-glass/timer.png" alt="Timer counting down"> | <img src="screenshots/dark-glass/shelf.png" alt="Shelf with four files"> |
-
-Liquid Glass shots are taken with the optional [HyprGlass](#real-liquid-glass-with-hyprglass-optional) plugin loaded; without it the glass is frosted rather than refracting.
-
-<details>
-<summary>All pages: Dark</summary>
-
-| Home | Music |
-|---|---|
-| <img src="screenshots/dark/home.png" alt="Home page: clock, battery, agent usage, shortcuts"> | <img src="screenshots/dark/music.png" alt="Music page with artwork-colored backdrop"> |
-| **Agent: sessions, live feed, message box** | **Permission: allow / always / deny** |
-| <img src="screenshots/dark/agent.png" alt="Agent page with two Claude Code sessions and the live feed"> | <img src="screenshots/dark/permission.png" alt="Permission request for writing notes.md"> |
-| **Timer** | **Shelf** |
-| <img src="screenshots/dark/timer.png" alt="Timer counting down"> | <img src="screenshots/dark/shelf.png" alt="Shelf with four files"> |
-
-</details>
-
-<details>
-<summary>All pages: Light</summary>
-
-| Home | Music |
-|---|---|
-| <img src="screenshots/light/home.png" alt="Home page: clock, battery, agent usage, shortcuts"> | <img src="screenshots/light/music.png" alt="Music page with artwork-colored backdrop"> |
-| **Agent: sessions, live feed, message box** | **Permission: allow / always / deny** |
-| <img src="screenshots/light/agent.png" alt="Agent page with two Claude Code sessions and the live feed"> | <img src="screenshots/light/permission.png" alt="Permission request for writing notes.md"> |
-| **Timer** | **Shelf** |
-| <img src="screenshots/light/timer.png" alt="Timer counting down"> | <img src="screenshots/light/shelf.png" alt="Shelf with four files"> |
-
-</details>
-
-<details>
-<summary>All pages: Light · Liquid Glass</summary>
-
-| Home | Music |
-|---|---|
-| <img src="screenshots/light-glass/home.png" alt="Home page: clock, battery, agent usage, shortcuts"> | <img src="screenshots/light-glass/music.png" alt="Music page with artwork-colored backdrop"> |
-| **Agent: sessions, live feed, message box** | **Permission: allow / always / deny** |
-| <img src="screenshots/light-glass/agent.png" alt="Agent page with two Claude Code sessions and the live feed"> | <img src="screenshots/light-glass/permission.png" alt="Permission request for writing notes.md"> |
-| **Timer** | **Shelf** |
-| <img src="screenshots/light-glass/timer.png" alt="Timer counting down"> | <img src="screenshots/light-glass/shelf.png" alt="Shelf with four files"> |
-
-</details>
+| <img src="screenshots/theme/home.png" alt="Home"> | <img src="screenshots/theme/timer.png" alt="Timer"> | <img src="screenshots/theme/buds.png" alt="Buds"> |
 
 ## Features
 
