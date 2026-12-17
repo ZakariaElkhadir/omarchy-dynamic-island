@@ -12,13 +12,24 @@ right from the island.
 > [Ömer Faruk Altıntaş](https://github.com/ofa14-prog), who built the island itself. This version adds
 > a look that follows the Omarchy theme, the Claude mascot, new opening and closing animations,
 > Bluetooth and network banners, a Galaxy Buds page, and a bar widget that lets the widgets beside
-> the island slide aside. Use one or the other, not both. The screenshots are the original's.
+> the island slide aside. Use one or the other, not both.
 
 ![Dynamic Island](preview.png)
 
-<p align="center"><a href="docs/promo.mp4"><img src="docs/promo.webp" width="800" alt="Dynamic Island promo: the island springs open, its pages and its four looks"></a><br><sub>Click for the full-quality video (MP4, 32 s). Made with <a href="https://www.remotion.dev">Remotion</a>.</sub></p>
-
 ## Screenshots
+
+**Omarchy theme** look, here with the Retro 82 theme: the Claude mascot at work, Home, Timer and Buds
+(sample data).
+
+<p align="center"><img src="docs/screenshots/theme/compact.png" width="560" alt="Closed island in the bar with the Claude mascot"></p>
+
+| Home | Timer | Buds |
+|---|---|---|
+| <img src="docs/screenshots/theme/home.png" alt="Home page in the Omarchy theme look"> | <img src="docs/screenshots/theme/timer.png" alt="Timer page in the Omarchy theme look"> | <img src="docs/screenshots/theme/buds.png" alt="Galaxy Buds page"> |
+
+The pictures and the video below are from the original Dynamic Island; those looks are included too.
+
+<p align="center"><a href="docs/promo.mp4"><img src="docs/promo.webp" width="800" alt="Dynamic Island promo: the island springs open, its pages and its four looks"></a><br><sub>Click for the full-quality video (MP4, 32 s). Made with <a href="https://www.remotion.dev">Remotion</a>.</sub></p>
 
 **Four looks**: Dark or Light, each solid or Liquid Glass (switch from the button next to the flag on Home).
 

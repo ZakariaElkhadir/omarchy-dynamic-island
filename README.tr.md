@@ -10,7 +10,7 @@ OpenCode). Araç izinlerini doğrudan adadan onaylayabilir ya da reddedebilirsin
 > [Ömer Faruk Altıntaş](https://github.com/ofa14-prog)'ın
 > [Dynamic Island](https://github.com/ofa14-prog/omarchy-dynamic-island) eklentisinin çatalıdır. Eklenenler:
 > Omarchy temasını izleyen görünüm, Claude maskotu, yeni açılış ve kapanış animasyonları, Bluetooth ve ağ
-> bildirimleri, Galaxy Buds sayfası ve bar bileşeni. İkisini birlikte kullanmayın. Ekran görüntüleri özgün sürümdendir.
+> bildirimleri, Galaxy Buds sayfası ve bar bileşeni. İkisini birlikte kullanmayın. Aşağıdaki ekran görüntüleri özgün sürümdendir.
 
 ![Dynamic Island](preview.png)
 
