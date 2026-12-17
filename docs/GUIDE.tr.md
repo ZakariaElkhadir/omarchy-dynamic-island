@@ -1,6 +1,6 @@
 # Omarchy için Dynamic Island Plus
 
-[English](README.md)
+[English](GUIDE.md)
 
 [Omarchy](https://omarchy.org) bar'ının ortasında Apple tarzı bir Dynamic Island. Gerçeği gibi yay
 fiziğiyle açılan, baloncuklara bölünen ve titreyen tek bir siyah şekil: müzik, sayaç, ekran kaydı,
@@ -12,9 +12,9 @@ OpenCode). Araç izinlerini doğrudan adadan onaylayabilir ya da reddedebilirsin
 > Omarchy temasını izleyen görünüm, Claude maskotu, yeni açılış ve kapanış animasyonları, Bluetooth ve ağ
 > bildirimleri, Galaxy Buds sayfası ve bar bileşeni. İkisini birlikte kullanmayın. Aşağıdaki ekran görüntüleri özgün sürümdendir.
 
-![Dynamic Island](preview.png)
+![Dynamic Island](../preview.png)
 
-<p align="center"><a href="docs/promo.mp4"><img src="docs/promo.webp" width="800" alt="Dynamic Island tanıtımı: ada açılıyor, sayfaları ve dört görünümü"></a><br><sub>Tam kaliteli video için tıklayın (MP4, 32 sn). <a href="https://www.remotion.dev">Remotion</a> ile yapıldı.</sub></p>
+<p align="center"><a href="promo.mp4"><img src="promo.webp" width="800" alt="Dynamic Island tanıtımı: ada açılıyor, sayfaları ve dört görünümü"></a><br><sub>Tam kaliteli video için tıklayın (MP4, 32 sn). <a href="https://www.remotion.dev">Remotion</a> ile yapıldı.</sub></p>
 
 ## Ekran görüntüleri
 
@@ -22,26 +22,26 @@ OpenCode). Araç izinlerini doğrudan adadan onaylayabilir ya da reddedebilirsin
 
 | Koyu | Açık |
 |---|---|
-| <img src="docs/screenshots/dark/home.png" alt="Koyu"> | <img src="docs/screenshots/light/home.png" alt="Açık"> |
+| <img src="screenshots/dark/home.png" alt="Koyu"> | <img src="screenshots/light/home.png" alt="Açık"> |
 | **Koyu · Liquid Glass** | **Açık · Liquid Glass** |
-| <img src="docs/screenshots/dark-glass/home.png" alt="Koyu · Liquid Glass"> | <img src="docs/screenshots/light-glass/home.png" alt="Açık · Liquid Glass"> |
+| <img src="screenshots/dark-glass/home.png" alt="Koyu · Liquid Glass"> | <img src="screenshots/light-glass/home.png" alt="Açık · Liquid Glass"> |
 
 **Kapalı**, her görünümde: ortada müzik, sayaç ve ajan baloncuklara ayrılmış.
 
-<p align="center"><img src="docs/screenshots/dark/compact.png" width="560" alt="Koyu"></p>
-<p align="center"><img src="docs/screenshots/light/compact.png" width="560" alt="Açık"></p>
-<p align="center"><img src="docs/screenshots/dark-glass/compact.png" width="560" alt="Koyu · Liquid Glass"></p>
-<p align="center"><img src="docs/screenshots/light-glass/compact.png" width="560" alt="Açık · Liquid Glass"></p>
+<p align="center"><img src="screenshots/dark/compact.png" width="560" alt="Koyu"></p>
+<p align="center"><img src="screenshots/light/compact.png" width="560" alt="Açık"></p>
+<p align="center"><img src="screenshots/dark-glass/compact.png" width="560" alt="Koyu · Liquid Glass"></p>
+<p align="center"><img src="screenshots/light-glass/compact.png" width="560" alt="Açık · Liquid Glass"></p>
 
 **Sayfalar** (varsayılan görünüm, Koyu · Liquid Glass):
 
 | Ana | Müzik |
 |---|---|
-| <img src="docs/screenshots/dark-glass/home.png" alt="Ana sayfa"> | <img src="docs/screenshots/dark-glass/music.png" alt="Müzik sayfası"> |
+| <img src="screenshots/dark-glass/home.png" alt="Ana sayfa"> | <img src="screenshots/dark-glass/music.png" alt="Müzik sayfası"> |
 | **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="docs/screenshots/dark-glass/agent.png" alt="Ajan sayfası"> | <img src="docs/screenshots/dark-glass/permission.png" alt="İzin isteği"> |
+| <img src="screenshots/dark-glass/agent.png" alt="Ajan sayfası"> | <img src="screenshots/dark-glass/permission.png" alt="İzin isteği"> |
 | **Sayaç** | **Raf** |
-| <img src="docs/screenshots/dark-glass/timer.png" alt="Sayaç sayfası"> | <img src="docs/screenshots/dark-glass/shelf.png" alt="Raf"> |
+| <img src="screenshots/dark-glass/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/dark-glass/shelf.png" alt="Raf"> |
 
 Liquid Glass görüntüleri isteğe bağlı [HyprGlass](README.md#real-liquid-glass-with-hyprglass-optional) eklentisi yüklüyken çekildi; eklenti olmadan cam kırılmak yerine buzlu görünür.
 
@@ -50,11 +50,11 @@ Liquid Glass görüntüleri isteğe bağlı [HyprGlass](README.md#real-liquid-gl
 
 | Ana | Müzik |
 |---|---|
-| <img src="docs/screenshots/dark/home.png" alt="Ana sayfa"> | <img src="docs/screenshots/dark/music.png" alt="Müzik sayfası"> |
+| <img src="screenshots/dark/home.png" alt="Ana sayfa"> | <img src="screenshots/dark/music.png" alt="Müzik sayfası"> |
 | **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="docs/screenshots/dark/agent.png" alt="Ajan sayfası"> | <img src="docs/screenshots/dark/permission.png" alt="İzin isteği"> |
+| <img src="screenshots/dark/agent.png" alt="Ajan sayfası"> | <img src="screenshots/dark/permission.png" alt="İzin isteği"> |
 | **Sayaç** | **Raf** |
-| <img src="docs/screenshots/dark/timer.png" alt="Sayaç sayfası"> | <img src="docs/screenshots/dark/shelf.png" alt="Raf"> |
+| <img src="screenshots/dark/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/dark/shelf.png" alt="Raf"> |
 
 </details>
 
@@ -63,11 +63,11 @@ Liquid Glass görüntüleri isteğe bağlı [HyprGlass](README.md#real-liquid-gl
 
 | Ana | Müzik |
 |---|---|
-| <img src="docs/screenshots/light/home.png" alt="Ana sayfa"> | <img src="docs/screenshots/light/music.png" alt="Müzik sayfası"> |
+| <img src="screenshots/light/home.png" alt="Ana sayfa"> | <img src="screenshots/light/music.png" alt="Müzik sayfası"> |
 | **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="docs/screenshots/light/agent.png" alt="Ajan sayfası"> | <img src="docs/screenshots/light/permission.png" alt="İzin isteği"> |
+| <img src="screenshots/light/agent.png" alt="Ajan sayfası"> | <img src="screenshots/light/permission.png" alt="İzin isteği"> |
 | **Sayaç** | **Raf** |
-| <img src="docs/screenshots/light/timer.png" alt="Sayaç sayfası"> | <img src="docs/screenshots/light/shelf.png" alt="Raf"> |
+| <img src="screenshots/light/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/light/shelf.png" alt="Raf"> |
 
 </details>
 
@@ -76,11 +76,11 @@ Liquid Glass görüntüleri isteğe bağlı [HyprGlass](README.md#real-liquid-gl
 
 | Ana | Müzik |
 |---|---|
-| <img src="docs/screenshots/light-glass/home.png" alt="Ana sayfa"> | <img src="docs/screenshots/light-glass/music.png" alt="Müzik sayfası"> |
+| <img src="screenshots/light-glass/home.png" alt="Ana sayfa"> | <img src="screenshots/light-glass/music.png" alt="Müzik sayfası"> |
 | **Ajan: oturumlar, canlı akış, mesaj kutusu** | **İzin: izin ver / her zaman / reddet** |
-| <img src="docs/screenshots/light-glass/agent.png" alt="Ajan sayfası"> | <img src="docs/screenshots/light-glass/permission.png" alt="İzin isteği"> |
+| <img src="screenshots/light-glass/agent.png" alt="Ajan sayfası"> | <img src="screenshots/light-glass/permission.png" alt="İzin isteği"> |
 | **Sayaç** | **Raf** |
-| <img src="docs/screenshots/light-glass/timer.png" alt="Sayaç sayfası"> | <img src="docs/screenshots/light-glass/shelf.png" alt="Raf"> |
+| <img src="screenshots/light-glass/timer.png" alt="Sayaç sayfası"> | <img src="screenshots/light-glass/shelf.png" alt="Raf"> |
 
 </details>
 
@@ -317,6 +317,6 @@ omarchy plugin remove io.github.zakariaelkhadir.dynamic-island
 
 Arayüz ikonları [Reicon](https://github.com/dqev/reicon)'dan (MIT; temel ikonlar Solar Icons,
 CC BY 4.0). Ajan logoları (Claude, OpenAI, Gemini, OpenCode, Copilot, Cursor, X) Simple Icons,
-Antigravity [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT) üzerinden; sahiplerinin ticari markalarıdır ve bu proje hiçbiriyle bağlantılı değildir. Ayrıntılar: [icons/NOTICE.md](icons/NOTICE.md).
+Antigravity [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT) üzerinden; sahiplerinin ticari markalarıdır ve bu proje hiçbiriyle bağlantılı değildir. Ayrıntılar: [icons/NOTICE.md](../icons/NOTICE.md).
 
-MIT Lisansı, bkz. [LICENSE](LICENSE).
+MIT Lisansı, bkz. [LICENSE](../LICENSE).
